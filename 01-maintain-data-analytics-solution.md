@@ -335,4 +335,7 @@ flowchart TD
 
 ---
 
-[← 00 — Fabric Prerequisites](/dp-600-study-notes/00-fabric-prerequisites/) | [02 — Prepare Data →](/dp-600-study-notes/02-prepare-data/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/00-fabric-prerequisites/">← 00 — Fabric Prerequisites</a>
+  <a href="/dp-600-study-notes/02-prepare-data/">02 — Prepare Data →</a>
+</nav>

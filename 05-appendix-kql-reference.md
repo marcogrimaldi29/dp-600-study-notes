@@ -254,4 +254,7 @@ RecentErrors
 
 ---
 
-[← 04 — Quick Reference Cheatsheet](/dp-600-study-notes/04-quick-reference-cheatsheet/) | [Appendix B — DAX Reference →](/dp-600-study-notes/06-appendix-dax-reference/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/04-quick-reference-cheatsheet/">← 04 — Quick Reference Cheatsheet</a>
+  <a href="/dp-600-study-notes/06-appendix-dax-reference/">Appendix B — DAX Reference →</a>
+</nav>

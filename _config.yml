@@ -35,7 +35,8 @@ gh_edit_branch:       "master"
 gh_edit_view_mode:    "edit"
 
 # ── Just the Docs theme settings ──────────────────────────
-color_scheme: dark
+# dp600-dark (_sass/color_schemes/) is the dark scheme with an accessible link colour.
+color_scheme: dp600-dark
 
 logo: "/assets/images/site-mark-no-bg.png"
 

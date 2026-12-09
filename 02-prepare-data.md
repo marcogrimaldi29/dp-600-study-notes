@@ -785,4 +785,7 @@ flowchart LR
 
 ---
 
-[← 01 — Maintain a Data Analytics Solution](/dp-600-study-notes/01-maintain-data-analytics-solution/) | [03 — Implement and Manage Semantic Models →](/dp-600-study-notes/03-implement-manage-semantic-models/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/01-maintain-data-analytics-solution/">← 01 — Maintain a Data Analytics Solution</a>
+  <a href="/dp-600-study-notes/03-implement-manage-semantic-models/">03 — Implement and Manage Semantic Models →</a>
+</nav>

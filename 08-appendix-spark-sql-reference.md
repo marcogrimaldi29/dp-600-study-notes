@@ -204,4 +204,7 @@ A **materialized lake view (MLV)** is a declarative, persisted transformation: t
 
 ---
 
-[← Appendix C — SQL Reference](/dp-600-study-notes/07-appendix-sql-reference/) | [Appendix E — PySpark Reference →](/dp-600-study-notes/09-appendix-pyspark-reference/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/07-appendix-sql-reference/">← Appendix C — SQL Reference</a>
+  <a href="/dp-600-study-notes/09-appendix-pyspark-reference/">Appendix E — PySpark Reference →</a>
+</nav>

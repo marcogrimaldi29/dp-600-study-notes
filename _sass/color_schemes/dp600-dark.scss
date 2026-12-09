@@ -1,0 +1,7 @@
+// DP-600 dark scheme: Just the Docs' dark scheme with the repo's purple as the
+// link colour. The theme's $blue-000 (#2c84fa) is 3.7–4.3:1 on the page and in
+// search results. #b388ff reaches at least 5.0:1 on the page, the sidebar and
+// search results (WCAG 1.4.3).
+@import "./color_schemes/dark";
+
+$link-color: #b388ff;

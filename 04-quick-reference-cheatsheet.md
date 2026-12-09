@@ -347,4 +347,7 @@ flowchart TD
 
 ---
 
-[← 03 — Implement and Manage Semantic Models](/dp-600-study-notes/03-implement-manage-semantic-models/) | [Appendix A — KQL Reference →](/dp-600-study-notes/05-appendix-kql-reference/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/03-implement-manage-semantic-models/">← 03 — Implement and Manage Semantic Models</a>
+  <a href="/dp-600-study-notes/05-appendix-kql-reference/">Appendix A — KQL Reference →</a>
+</nav>

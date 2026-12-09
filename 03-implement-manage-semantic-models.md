@@ -520,4 +520,7 @@ Incremental refresh partitions a table by date so that only recent data is refre
 
 ---
 
-[← 02 — Prepare Data](/dp-600-study-notes/02-prepare-data/) | [04 — Quick Reference Cheatsheet →](/dp-600-study-notes/04-quick-reference-cheatsheet/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/02-prepare-data/">← 02 — Prepare Data</a>
+  <a href="/dp-600-study-notes/04-quick-reference-cheatsheet/">04 — Quick Reference Cheatsheet →</a>
+</nav>

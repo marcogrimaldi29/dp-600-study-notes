@@ -273,4 +273,7 @@ CREATE SECURITY POLICY dbo.RegionFilter
 
 ---
 
-[← Appendix B — DAX Reference](/dp-600-study-notes/06-appendix-dax-reference/) | [Appendix D — Spark SQL Reference →](/dp-600-study-notes/08-appendix-spark-sql-reference/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/06-appendix-dax-reference/">← Appendix B — DAX Reference</a>
+  <a href="/dp-600-study-notes/08-appendix-spark-sql-reference/">Appendix D — Spark SQL Reference →</a>
+</nav>

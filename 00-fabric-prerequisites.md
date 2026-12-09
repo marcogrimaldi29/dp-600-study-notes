@@ -286,4 +286,7 @@ The star schema is the recommended modeling pattern for analytical workloads in 
 
 ---
 
-[← Back to Home](/dp-600-study-notes/) | [01 — Maintain a Data Analytics Solution →](/dp-600-study-notes/01-maintain-data-analytics-solution/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/">← Back to Home</a>
+  <a href="/dp-600-study-notes/01-maintain-data-analytics-solution/">01 — Maintain a Data Analytics Solution →</a>
+</nav>
