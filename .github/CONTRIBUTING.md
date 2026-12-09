@@ -59,6 +59,7 @@ Every report fits one of the five problem types in the issue template:
 - **An official source** for any content change. Microsoft Learn is best. A report without one may take longer, because I check every change against the documentation before it goes in
 - **For code samples:** where you ran it (a Fabric notebook, the SQL analytics endpoint, a warehouse, DAX query view or a KQL queryset) and the error or result you got
 - **For bugs and device issues:** the steps to reproduce it, what you expected and what happened instead, your device, operating system and browser, and a screenshot if it shows the problem
+- **For an accessibility barrier:** any assistive technology you use, too, and start the title with "Accessibility:". The [accessibility statement](https://github.com/marcogrimaldi29/dp-600-study-notes/blob/master/.github/ACCESSIBILITY.md) lists what helps most
 - **Your proposed wording**, if you have it. With pull requests turned off, this is the closest thing to suggesting an edit directly
 
 ---

@@ -37,12 +37,9 @@
   }
 
   /* ── Tables ─────────────────────────────────────────── */
-  /* Make all tables scroll horizontally on small screens  */
+  /* Just the Docs' .table-wrapper scrolls wide tables on small screens,
+     so the table itself keeps display: table and its table semantics. */
   .main-content table {
-    display:   block;
-    width:     100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     border-collapse: collapse;
     font-size: 0.875rem;
   }
@@ -128,6 +125,20 @@
     font-size: 0.84em;
     padding:   0.15em 0.4em;
     border-radius: 4px;
+  }
+
+  /* Fences Rouge has no lexer for (```kql, ```dax) and ```mermaid
+     fences come out as a bare <pre><code class="language-…">, without
+     the theme's scrolling .highlight wrapper. Scroll long lines inside
+     the block instead of widening the page on phones (1.4.10), and drop
+     the inline-code padding that indents the first line and makes each
+     Mermaid diagram 0.8em wider than its box. */
+  .main-content pre {
+    overflow-x: auto;
+  }
+
+  .main-content pre > code[class*="language-"] {
+    padding: 0;
   }
 
   /* ── SLA badges ─────────────────────────────────────── */
@@ -289,6 +300,179 @@
     document.addEventListener("DOMContentLoaded", applyLinkTargets);
   } else {
     applyLinkTargets();
+  }
+})();
+</script>
+
+<!-- ── Accessibility helpers ──────────────────────────────
+  Added after the December 2026 WCAG 2.2 AA audit:
+    1. Each Mermaid diagram is named after the nearest heading above
+       it, e.g. "Diagram: Choose a Storage Mode" (1.1.1).
+    2. Diagrams stop shrinking once their labels reach 12px, and
+       scroll sideways inside their box instead (1.4.4).
+    3. Anything that scrolls sideways (tables, code blocks, diagrams)
+       becomes a focusable, labelled region, so keyboard users can
+       scroll it with the arrow keys (2.1.1).
+    4. Line-number gutters in code blocks are hidden from screen
+       readers, and the layout table around them is presentational.
+    5. Task-list checkboxes are labelled with their item's text (4.1.2).
+    6. Search announces how many results it found.
+───────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  var SCROLLERS = ".main-content .table-wrapper, .main-content pre, .main-content div.highlight";
+  // Smallest size a diagram label may shrink to on screen.
+  var MIN_LABEL_PX = 12;
+
+  // Smallest label font in a diagram, before the SVG is scaled. Most labels
+  // are drawn at 16px, but ER diagrams draw their attributes at about 10px.
+  function smallestLabel(svg) {
+    var smallest = 16;
+    svg.querySelectorAll("text, foreignObject span, foreignObject div, foreignObject p").forEach(function (t) {
+      if (!t.textContent.trim()) { return; }
+      var size = parseFloat(getComputedStyle(t).fontSize);
+      if (size > 0 && size < smallest) { smallest = size; }
+    });
+    return smallest;
+  }
+
+  function cleanText(el) {
+    var copy = el.cloneNode(true);
+    copy.querySelectorAll(".anchor-heading").forEach(function (a) { a.remove(); });
+    return copy.textContent.replace(/\s+/g, " ").trim()
+      // Leading emoji are read out by name, so leave them out of labels.
+      .replace(/^[←-⯿\u{1F000}-\u{1FAFF}️‍\s]+/u, "");
+  }
+
+  // Nearest h2–h4 before the element, in document order.
+  function headingBefore(el) {
+    var heads = document.querySelectorAll(".main-content h2, .main-content h3, .main-content h4");
+    var found = null;
+    heads.forEach(function (h) {
+      if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) { found = h; }
+    });
+    return found ? cleanText(found) : document.title.split(" | ")[0];
+  }
+
+  // Name each rendered diagram, numbering repeats under one heading, and
+  // give it a minimum width so its text doesn't shrink below 12px.
+  function fixDiagrams() {
+    var used = {};
+    document.querySelectorAll(".main-content code.language-mermaid").forEach(function (code) {
+      var name = "Diagram: " + headingBefore(code);
+      used[name] = (used[name] || 0) + 1;
+      if (used[name] > 1) { name += " (" + used[name] + ")"; }
+      code.setAttribute("data-a11y-name", name);
+      var svg = code.querySelector("svg");
+      if (!svg) { return; }
+      svg.setAttribute("aria-label", name);
+      var box = svg.viewBox && svg.viewBox.baseVal;
+      if (box && box.width) {
+        svg.style.minWidth = Math.ceil(box.width * MIN_LABEL_PX / smallestLabel(svg)) + "px";
+      }
+    });
+  }
+
+  function regionLabel(el) {
+    var diagram = el.querySelector("code.language-mermaid");
+    if (diagram) { return diagram.getAttribute("data-a11y-name") || "Diagram: " + headingBefore(el); }
+    var table = el.querySelector("table:not(.rouge-table)");
+    return (table ? "Table: " : "Code: ") + headingBefore(el);
+  }
+
+  function labelScrollRegions() {
+    var used = {};
+    document.querySelectorAll(SCROLLERS).forEach(function (el) {
+      var overflow = getComputedStyle(el).overflowX;
+      var scrolls = (overflow === "auto" || overflow === "scroll") &&
+                    el.scrollWidth > el.clientWidth + 1;
+      if (scrolls) {
+        // Number repeats, e.g. two code blocks under one heading, so each
+        // region's name is unique.
+        var label = regionLabel(el);
+        used[label] = (used[label] || 0) + 1;
+        if (used[label] > 1) { label += " (" + used[label] + ")"; }
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "region");
+        el.setAttribute("aria-label", label);
+        el.setAttribute("data-a11y-scroll", "");
+      } else if (el.hasAttribute("data-a11y-scroll")) {
+        el.removeAttribute("tabindex");
+        el.removeAttribute("role");
+        el.removeAttribute("aria-label");
+        el.removeAttribute("data-a11y-scroll");
+      }
+    });
+  }
+
+  function fixCodeAndChecklists() {
+    document.querySelectorAll("table.rouge-table").forEach(function (t) {
+      t.setAttribute("role", "presentation");
+    });
+    document.querySelectorAll("td.rouge-gutter").forEach(function (td) {
+      td.setAttribute("aria-hidden", "true");
+    });
+    document.querySelectorAll("input.task-list-item-checkbox").forEach(function (box) {
+      var item = box.closest("li");
+      var text = "";
+      item.childNodes.forEach(function (n) {
+        if (n.nodeType === 3 || (n.nodeType === 1 && !/^(UL|OL)$/.test(n.tagName))) {
+          text += n.textContent;
+        }
+      });
+      box.setAttribute("aria-label", text.replace(/\s+/g, " ").trim());
+    });
+  }
+
+  function announceSearchResults() {
+    var results = document.getElementById("search-results");
+    var input = document.getElementById("search-input");
+    if (!results || !input) { return; }
+    var status = document.createElement("div");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    results.parentNode.insertBefore(status, results);
+    var timer;
+    new MutationObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!input.value.trim()) { status.textContent = ""; return; }
+        var n = results.querySelectorAll(".search-result").length;
+        status.textContent = n === 0 ? "No results" : n === 1 ? "1 result" : n + " results";
+      }, 400);
+    }).observe(results, { childList: true, subtree: true });
+  }
+
+  function debounce(fn, ms) {
+    var t;
+    return function () { clearTimeout(t); t = setTimeout(fn, ms); };
+  }
+
+  function init() {
+    fixCodeAndChecklists();
+    fixDiagrams();
+    labelScrollRegions();
+    announceSearchResults();
+    var relabel = debounce(labelScrollRegions, 200);
+    window.addEventListener("resize", relabel);
+    window.addEventListener("load", relabel);
+    // Mermaid draws its diagrams after the page loads, replacing each
+    // block's text with an SVG.
+    var main = document.querySelector(".main-content");
+    if (main) {
+      var redraw = debounce(function () { fixDiagrams(); labelScrollRegions(); }, 200);
+      new MutationObserver(function (records) {
+        if (records.some(function (r) { return r.target.closest && r.target.closest("code.language-mermaid"); })) {
+          redraw();
+        }
+      }).observe(main, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();
 </script>

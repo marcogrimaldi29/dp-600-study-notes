@@ -1,0 +1,10 @@
+{%- comment -%}
+  Replaces the theme's sidebar <footer>, which made a second contentinfo
+  landmark next to the page footer. Same credit, in a labelled <aside>
+  so it still sits inside a landmark. Hidden below 50rem (custom.scss):
+  there the theme draws it at the bottom of the page while it comes
+  fourth in the Tab order.
+{%- endcomment -%}
+<aside class="site-footer" aria-label="Theme credit">
+  This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+</aside>

@@ -218,4 +218,7 @@ flowchart TD
 
 ---
 
-[← Appendix D — Spark SQL Reference](/dp-600-study-notes/08-appendix-spark-sql-reference/) | [Back to Home →](/dp-600-study-notes/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/08-appendix-spark-sql-reference/">← Appendix D — Spark SQL Reference</a>
+  <a href="/dp-600-study-notes/">Back to Home →</a>
+</nav>

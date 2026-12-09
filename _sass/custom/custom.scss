@@ -48,9 +48,12 @@ body .nav-list .nav-list-link.active       { color: #b388ff; background-color: r
 
 
 // ── Section 4: Body content links ─────────────────────────────────────
-body .main-content a                       { color: #b388ff; }
+// Buttons are left out, so they keep their own text colour: the purple here
+// was 2.4–3.1:1 on the blue Start Studying button, whose own white text is
+// 6.6–8.2:1.
+body .main-content a:not(.btn)             { color: #b388ff; }
 
-body .main-content a:hover                 { color: #e1bee7; text-decoration: underline; }
+body .main-content a:not(.btn):hover       { color: #e1bee7; text-decoration: underline; }
 
 
 // ── Section 5: Table header ───────────────────────────────────────────
@@ -139,13 +142,6 @@ body .main-content a.back-to-top:hover {
   transform:       translateY(-1px);
 }
 
-// 2.4.7 / 1.4.11: the theme marks focused buttons only with a 25% blue glow
-// (about 1.3:1). A solid outline in the link colour is 5.6:1 on the page.
-body .main-content a.back-to-top:focus-visible {
-  outline:        2px solid #b388ff;
-  outline-offset: 2px;
-}
-
 // ══════════════════════════════════════════════════════════════════════
 // STRUCTURAL RULES — identical across all study-notes repos
 // ══════════════════════════════════════════════════════════════════════
@@ -163,3 +159,99 @@ body .main-content a.back-to-top:focus-visible {
 table          { font-size: 0.875rem; }
 th             { white-space: nowrap; }
 pre.highlight  { border-radius: 0.4rem; }
+
+// Previous/next links at the bottom of each page, in a labelled <nav>.
+.page-nav {
+  display:         flex;
+  flex-wrap:       wrap;
+  justify-content: space-between;
+  gap:             0.5rem 1.5rem;
+  margin:          1.5rem 0;
+}
+
+.page-nav a:last-child { margin-left: auto; text-align: right; }
+
+
+// ══════════════════════════════════════════════════════════════════════
+// ACCESSIBILITY FIXES (WCAG 2.2 AA audit, December 2026)
+// Plain colours only: theme variables aren't available in this file.
+// ══════════════════════════════════════════════════════════════════════
+
+// 1.4.1: links in running text keep an underline in their own colour, so
+// they don't rely on colour alone (the theme's grey underline is 1.0:1 on
+// the page, and the link colour is only 2.1:1 against body text).
+a:not([class]),
+a:not([class]):hover {
+  text-decoration-color: currentColor;
+}
+
+// 1.4.3: footer credit line (was #5c5962, 2.2:1; now 5.8:1).
+body .site-credit {
+  color: #a3a0a8;
+}
+
+// 1.4.3: code comments and preprocessor lines in the syntax theme (#63677e
+// is 2.2:1 on the #31343f code background; #9da2b9 is 4.9:1). Diff
+// subheadings (#75715e, 2.5:1) and deletions (#f92672, 3.3:1) get the same
+// treatment. Every other token colour is already 5.1:1 or more.
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cp,
+.highlight .cs,
+.highlight .cd,
+.highlight .ch,
+.highlight .cpf,
+.highlight .gu {
+  color: #9da2b9;
+}
+
+.highlight .gd {
+  color: #ff7a96;
+}
+
+// 1.4.3: characters the highlighter can't parse were #960050 on #1e0010
+// (2.3:1). Show them as plain code instead.
+.highlight .err {
+  color:            inherit;
+  background-color: transparent;
+}
+
+// 1.4.3: search placeholder (#757575, 2.9:1) and the parent-page line in
+// search results, which the theme fades to 50% opacity (1.9:1).
+.search-input::placeholder {
+  color:   #a3a0a8;
+  opacity: 1;
+}
+
+.search-result-doc.search-result-doc-parent {
+  opacity: 1;
+}
+
+.search-result-doc-parent .search-result-doc-title {
+  color: #a3a0a8;
+}
+
+// 2.4.7 / 1.4.11: the theme marks focused buttons only with a faint shadow.
+// A solid outline in the link colour is 5.6:1 on the page.
+.btn:focus-visible,
+body .main-content a.back-to-top:focus-visible {
+  outline:        2px solid #b388ff;
+  outline-offset: 2px;
+}
+
+// Regions that scroll sideways are made focusable by the script in
+// head_custom.html, so they need a visible focus indicator too.
+[data-a11y-scroll]:focus-visible {
+  outline:        2px solid #b388ff;
+  outline-offset: 2px;
+}
+
+// 2.4.3: below 50rem the theme draws the sidebar credit at the bottom of the
+// page while it stays fourth in the Tab order, so it's hidden there. Just
+// the Docs is still credited in the page footer.
+@media (max-width: 49.99rem) {
+  .side-bar .site-footer {
+    display: none;
+  }
+}

@@ -49,7 +49,7 @@ flowchart TD
 
 ## ⚙️ 2 — Measures vs. Calculated Columns
 
-| | Calculated Column | Measure |
+| <span class="sr-only">Aspect</span> | Calculated Column | Measure |
 |---|-------------------|---------|
 | **Evaluated** | At refresh, row by row | At query time, per visual cell |
 | **Context** | Row context | Filter context |
@@ -219,7 +219,7 @@ RETURN
 
 ## 🧮 10 — SUMMARIZE vs. SUMMARIZECOLUMNS
 
-| | `SUMMARIZE` | `SUMMARIZECOLUMNS` |
+| <span class="sr-only">Aspect</span> | `SUMMARIZE` | `SUMMARIZECOLUMNS` |
 |---|-------------|--------------------|
 | Grouping | ✅ | ✅ |
 | Adding measures | ⚠️ Discouraged (context bugs) | ✅ Optimized |
@@ -274,4 +274,7 @@ SUMMARIZECOLUMNS(
 
 ---
 
-[← Appendix A — KQL Reference](/dp-600-study-notes/05-appendix-kql-reference/) | [Appendix C — SQL Reference →](/dp-600-study-notes/07-appendix-sql-reference/)
+<nav class="page-nav" aria-label="Previous and next page">
+  <a href="/dp-600-study-notes/05-appendix-kql-reference/">← Appendix A — KQL Reference</a>
+  <a href="/dp-600-study-notes/07-appendix-sql-reference/">Appendix C — SQL Reference →</a>
+</nav>
