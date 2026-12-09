@@ -1,0 +1,17 @@
+{%- comment -%}
+  Back to top, drawn as a full-width button after the footer banners.
+
+  To use it on another Just the Docs site:
+    1. set `back_to_top: false` in _config.yml, so the theme doesn't also
+       draw its own plain link above the banners (back_to_top_text is
+       still used for the button's text);
+    2. include this file in _includes/footer_custom.html where the button
+       should go, e.g. right after the "Spotted a mistake?" banner;
+    3. copy the "Back to top" block and the a.back-to-top:focus-visible
+       rule from _sass/custom/custom.scss.
+
+  #top is the theme's main wrapper, so following the link moves keyboard
+  focus back to the top of the page as well as the view. The id keeps the
+  print rule in head_custom.html hiding it.
+{%- endcomment -%}
+<a class="back-to-top" id="back-to-top" href="#top">{{ site.back_to_top_text | default: "Back to top ↑" }}</a>

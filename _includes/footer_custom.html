@@ -1,7 +1,8 @@
 {%- comment -%}
   Overrides the theme's footer_custom.html, which only renders
   site.footer_content. That paragraph is kept at the end, below the support
-  callout and the report-an-issue banner.
+  callout, the report-an-issue banner and the Back to top button
+  (_includes/back_to_top.html, which replaces the theme's back_to_top link).
 {%- endcomment -%}
 <div class="star-cta">
   <p>⭐ <strong>Found these notes helpful?</strong> Starring the repo on GitHub helps other DP-600 candidates find them, or connect with me on LinkedIn.</p>
@@ -11,6 +12,7 @@
   </div>
 </div>
 <div class="issue-note">🐞 <strong>Spotted a mistake?</strong> Microsoft Fabric ships changes almost weekly, so if something here is wrong or out of date, please <a href="https://github.com/marcogrimaldi29/dp-600-study-notes/issues" target="_blank" rel="noopener">report an issue on GitHub</a>.</div>
+{% include back_to_top.html %}
 {%- if site.footer_content -%}
   <p class="text-small text-grey-dk-100 mb-0">{{ site.footer_content }}</p>
 {%- endif -%}
