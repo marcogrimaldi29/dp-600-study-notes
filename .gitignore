@@ -1,0 +1,27 @@
+# Jekyll build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Bundler. Gemfile.lock stays local: CI resolves the gems fresh, and a local
+# lockfile records this machine's platform and gem paths.
+Gemfile.lock
+.bundle/
+vendor/
+
+# Claude Code local config (launch.json, settings.local.json, etc.)
+.claude/
+
+# Environment
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
