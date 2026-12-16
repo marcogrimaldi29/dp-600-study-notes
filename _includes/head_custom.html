@@ -479,8 +479,9 @@
 
 <!-- Related to Umami -->
 <!-- Umami Analytics - GDPR-friendly / cookieless configuration -->
+<!-- data-domains keeps the tracker silent on any host but marcogrimaldi29.com, so forks, copies and local previews cannot send visits under this ID. -->
 {%- if jekyll.environment == "production" -%}
-<script defer src="https://cloud.umami.is/script.js" data-website-id="UMAMI_WEBSITE_ID_PLACEHOLDER"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="UMAMI_WEBSITE_ID_PLACEHOLDER" data-domains="marcogrimaldi29.com"></script>
 {%- endif -%}
 
 <!-- Related to SEO -->
